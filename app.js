@@ -1,8 +1,9 @@
 /* UI wiring. You shouldn’t need to touch this much. */
 const $ = (id) => document.getElementById(id);
-const screens = ["intro", "quiz", "gate", "results"];
+const screens = ["intro", "quiz", "gate", "results", "contact"];
 const answers = {};
 let step = 0;
+let leadEmail = "";
 
 function show(name) {
   screens.forEach((s) => $("screen-" + s).classList.toggle("is-active", s === name));
@@ -47,17 +48,43 @@ function renderResults() {
   show("results");
 }
 
-/* TODO: send this to your email tool / Google Sheet / backend.
-   For now it just logs, so the flow works with no server. */
+/* TODO: send this to your email tool / Google Sheet / backend
+   (Formspree, Mailchimp, etc.). For now it just logs, so the
+   flow works with no server. Every lead has a "source" so you
+   can tell where the email came from. */
 function saveLead(lead) {
-  console.log("Lead + answers:", lead);
+  console.log("Lead:", lead);
 }
 
-$("start").onclick = () => { step = 0; renderQuestion(); show("quiz"); };
+// Nav
+$("nav-home").onclick = () => show("intro");
+$("nav-logo").onclick = (e) => { e.preventDefault(); show("intro"); };
+$("nav-contact").onclick = () => show("contact");
+
+// Intro: collect email, then start quiz
+$("start-form").onsubmit = (e) => {
+  e.preventDefault();
+  leadEmail = $("start-email").value.trim();
+  saveLead({ source: "quiz-start", email: leadEmail });
+  step = 0;
+  renderQuestion();
+  show("quiz");
+};
+
 $("back").onclick = () => { if (step > 0) { step--; renderQuestion(); } };
 $("restart").onclick = () => { Object.keys(answers).forEach((k) => delete answers[k]); show("intro"); };
+
+// Gate: name, then results
 $("lead-form").onsubmit = (e) => {
   e.preventDefault();
-  saveLead({ name: $("name").value.trim(), email: $("email").value.trim(), answers: { ...answers } });
+  saveLead({ source: "quiz-complete", email: leadEmail, name: $("name").value.trim(), answers: { ...answers } });
   renderResults();
+};
+
+// Contact page
+$("contact-form").onsubmit = (e) => {
+  e.preventDefault();
+  saveLead({ source: "contact", email: $("c-email").value.trim(), message: $("c-msg").value.trim() });
+  $("contact-form").reset();
+  $("c-thanks").hidden = false;
 };
