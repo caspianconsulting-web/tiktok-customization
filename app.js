@@ -1,0 +1,63 @@
+/* UI wiring. You shouldn’t need to touch this much. */
+const $ = (id) => document.getElementById(id);
+const screens = ["intro", "quiz", "gate", "results"];
+const answers = {};
+let step = 0;
+
+function show(name) {
+  screens.forEach((s) => $("screen-" + s).classList.toggle("is-active", s === name));
+  window.scrollTo({ top: 0 });
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[step];
+  $("q-text").textContent = q.text;
+  $("bar").style.width = (step / QUESTIONS.length) * 100 + "%";
+  $("back").hidden = step === 0;
+  const box = $("q-options");
+  box.innerHTML = "";
+  q.options.forEach((opt) => {
+    const b = document.createElement("button");
+    b.className = "option" + (answers[q.id] === opt.value ? " is-selected" : "");
+    b.textContent = opt.label;
+    b.onclick = () => {
+      answers[q.id] = opt.value;
+      step++;
+      step < QUESTIONS.length ? renderQuestion() : show("gate");
+    };
+    box.appendChild(b);
+  });
+}
+
+function fillList(id, items) {
+  const ul = $(id);
+  ul.innerHTML = "";
+  items.forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+}
+
+function renderResults() {
+  const r = buildBlueprint(answers);
+  $("r-headline").textContent = r.headline;
+  $("r-note").textContent = r.note;
+  fillList("r-pillars", r.pillars);
+  fillList("r-formats", r.formats);
+  $("r-cadence").textContent = r.cadence;
+  fillList("r-hooks", r.hooks);
+  $("book-link").href = BOOKING_URL;
+  show("results");
+}
+
+/* TODO: send this to your email tool / Google Sheet / backend.
+   For now it just logs, so the flow works with no server. */
+function saveLead(lead) {
+  console.log("Lead + answers:", lead);
+}
+
+$("start").onclick = () => { step = 0; renderQuestion(); show("quiz"); };
+$("back").onclick = () => { if (step > 0) { step--; renderQuestion(); } };
+$("restart").onclick = () => { Object.keys(answers).forEach((k) => delete answers[k]); show("intro"); };
+$("lead-form").onsubmit = (e) => {
+  e.preventDefault();
+  saveLead({ name: $("name").value.trim(), email: $("email").value.trim(), answers: { ...answers } });
+  renderResults();
+};
