@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your TikTok Blueprint</title>
+  <meta name="description" content="Answer six questions and get a TikTok content plan built around what you actually have to offer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+
+    <!-- 1. Intro -->
+    <section id="screen-intro" class="screen is-active">
+      <h1>You don’t need to be a Gen Z creator to build something on TikTok.</h1>
+      <p class="lede">Answer six quick questions and get a content plan built around what you actually have to offer. Then pressure-test it with me, 1-on-1.</p>
+      <button class="btn" id="start">Build my blueprint</button>
+      <p class="fine">Takes about two minutes. Strategy only: you run the account, I help you aim it.</p>
+    </section>
+
+    <!-- 2. Quiz -->
+    <section id="screen-quiz" class="screen" aria-live="polite">
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span id="bar"></span></div>
+      <h2 id="q-text"></h2>
+      <div id="q-options" class="options"></div>
+      <button class="link" id="back">Back</button>
+    </section>
+
+    <!-- 3. Gate: get your results -->
+    <section id="screen-gate" class="screen">
+      <h2>Your blueprint is ready.</h2>
+      <p class="lede">Tell me where to send it and I’ll show it to you right now.</p>
+      <form id="lead-form">
+        <label for="name">First name</label>
+        <input id="name" name="name" autocomplete="given-name" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <button class="btn" type="submit">Get your results</button>
+      </form>
+    </section>
+
+    <!-- 4. Results + booking -->
+    <section id="screen-results" class="screen">
+      <h2 id="r-headline"></h2>
+      <p class="lede" id="r-note"></p>
+
+      <div class="block"><h3>Your content pillars</h3><ul id="r-pillars"></ul></div>
+      <div class="block"><h3>Formats that fit you</h3><ul id="r-formats"></ul></div>
+      <div class="block"><h3>Your posting rhythm</h3><p id="r-cadence"></p></div>
+      <div class="block"><h3>Hooks to try this week</h3><ul id="r-hooks"></ul></div>
+
+      <div class="book">
+        <h3>Let’s pressure-test this.</h3>
+        <p>In a 1-on-1 we’ll sharpen your positioning, review your real videos, and turn this blueprint into a plan you’ll stick to.</p>
+        <a class="btn" id="book-link" href="#" target="_blank" rel="noopener">Book a session</a>
+      </div>
+      <button class="link" id="restart">Start over</button>
+    </section>
+
+  </main>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
