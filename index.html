@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your TikTok Blueprint</title>
+  <title>TakTik: Your TikTok Blueprint</title>
   <meta name="description" content="Answer six questions and get a TikTok content plan built around what you actually have to offer.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,14 +11,28 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+  <header class="nav">
+    <!-- Logo space: swap the text for <img src="logo.png" alt="TakTik"> when you have one -->
+    <a href="#" class="logo" id="nav-logo">TakTik</a>
+    <nav>
+      <button class="nav-link" id="nav-home">Home</button>
+      <button class="nav-link" id="nav-contact">Contact</button>
+    </nav>
+  </header>
+
   <main class="shell">
 
     <!-- 1. Intro -->
     <section id="screen-intro" class="screen is-active">
-      <h1>You don’t need to be a Gen Z creator to build something on TikTok.</h1>
-      <p class="lede">Answer six quick questions and get a content plan built around what you actually have to offer. Then pressure-test it with me, 1-on-1.</p>
-      <button class="btn" id="start">Build my blueprint</button>
-      <p class="fine">Takes about two minutes. Strategy only: you run the account, I help you aim it.</p>
+      <h1>Your brand is already in there. Let’s get it on TikTok.</h1>
+      <p class="lede">Answer six quick questions and get a content plan built around what you actually have to offer. Wherever you’re starting from, there’s room for you here.</p>
+      <form id="start-form" class="inline-form">
+        <label for="start-email" class="sr-only">Email</label>
+        <input id="start-email" type="email" placeholder="Your email" autocomplete="email" required>
+        <button class="btn" type="submit">Build my blueprint</button>
+      </form>
+      <p class="fine">Takes about two minutes. I’ll use your email to follow up with you.</p>
     </section>
 
     <!-- 2. Quiz -->
@@ -32,12 +46,10 @@
     <!-- 3. Gate: get your results -->
     <section id="screen-gate" class="screen">
       <h2>Your blueprint is ready.</h2>
-      <p class="lede">Tell me where to send it and I’ll show it to you right now.</p>
+      <p class="lede">One last thing: what should I call you?</p>
       <form id="lead-form">
         <label for="name">First name</label>
         <input id="name" name="name" autocomplete="given-name" required>
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
         <button class="btn" type="submit">Get your results</button>
       </form>
     </section>
@@ -58,6 +70,20 @@
         <a class="btn" id="book-link" href="#" target="_blank" rel="noopener">Book a session</a>
       </div>
       <button class="link" id="restart">Start over</button>
+    </section>
+
+    <!-- 5. Contact -->
+    <section id="screen-contact" class="screen">
+      <h2>Contact me</h2>
+      <p class="lede">Leave your email and a note, and I’ll get back to you.</p>
+      <form id="contact-form">
+        <label for="c-email">Email</label>
+        <input id="c-email" type="email" autocomplete="email" required>
+        <label for="c-msg">Message (optional)</label>
+        <textarea id="c-msg" rows="4"></textarea>
+        <button class="btn" type="submit">Contact me</button>
+      </form>
+      <p class="fine" id="c-thanks" hidden>Thanks! I’ll be in touch soon.</p>
     </section>
 
   </main>
